@@ -26,6 +26,42 @@
       ],
       "UpstreamPathTemplate": "/empleados/{id}",
       "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/vehiculo",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "apivehiculo", "Port": 5081 }
+      ],
+      "UpstreamPathTemplate": "/vehiculos",
+      "UpstreamHttpMethod": [ "GET", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/vehiculo/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "apivehiculo", "Port": 5081 }
+      ],
+      "UpstreamPathTemplate": "/vehiculos/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "apicliente", "Port": 5082 }
+      ],
+      "UpstreamPathTemplate": "/clientes",
+      "UpstreamHttpMethod": [ "GET", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "apicliente", "Port": 5082 }
+      ],
+      "UpstreamPathTemplate": "/clientes/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ]
     }
   ],
   "GlobalConfiguration": {

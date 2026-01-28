@@ -1,0 +1,76 @@
+services:
+  # Consul - Discovery Service
+  consul:
+    image: hashicorp/consul:1.15
+    container_name: consul
+    ports:
+      - "8500:8500"
+    command: agent -server -ui -bootstrap-expect=1 -client=0.0.0.0
+    networks:
+      - microservices-network
+
+  # API Gateway
+  apigateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    container_name: apigateway
+    ports:
+      - "7000:7000"
+    depends_on:
+      - consul
+      - apivehiculo
+      - apicliente
+    networks:
+      - microservices-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  # API Vehiculo
+  apivehiculo:
+    build:
+      context: ./ApiVehiculo
+      dockerfile: Dockerfile
+    container_name: apivehiculo
+    ports:
+      - "5081:5081"
+    depends_on:
+      - consul
+    networks:
+      - microservices-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  # API Cliente
+  apicliente:
+    build:
+      context: ./ApiCliente
+      dockerfile: Dockerfile
+    container_name: apicliente
+    ports:
+      - "5082:5082"
+    depends_on:
+      - consul
+    networks:
+      - microservices-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  # Productos Service (opcional)
+  productosservice:
+    build:
+      context: ../MicroserviciosDiscovery/ProductosService
+      dockerfile: Dockerfile
+    container_name: productosservice
+    ports:
+      - "5001:5001"
+    depends_on:
+      - consul
+    networks:
+      - microservices-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+networks:
+  microservices-network:
+    driver: bridge

@@ -14,4 +14,4 @@ var app = builder.Build();
 // Middleware Ocelot
 await app.UseOcelot();
 
-app.Run();
+app.Run("http://0.0.0.0:7000");
